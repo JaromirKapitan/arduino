@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+	<head>
+		<meta name="viewport" content="width=device-width, initial-scale=1">
+		<meta charset="UTF-8">
+		<title>PLŽ</title>
+
+		<style>
+            .flex-container {
+                display: flex;
+                flex-wrap: wrap;
+            }
+
+            .flex-container > a {
+                border: 3px outset #f1f1f1;
+                background-color: #f1f1f1;
+                width: 100px;
+                margin: 5px;
+                text-align: center;
+                line-height: 30px;
+                text-decoration: none;
+            }
+
+            #alert {
+                width: 100%;
+                min-height: 20px;
+                background-color: #f1f1f1;
+                border: 5px;
+            }
+		</style>
+	</head>
+	<body>
+
+
+	<h1>Zobrazit návestie</h1>
+	<div class="flex-container">
+		<a href="/set_light?white=1&red=0">Biela</a>
+		<a href="/set_light?white=1&red=1">Posun dovolený</a>
+		<a href="/set_light?white=2&red=1">Privolávacie návestie</a>
+		<a href="/set_light?white=0&red=1">Červená</a>
+		<a href="/set_light?white=0&red=2">Blikajúca červená</a>
+		<a href="/back_to_schedule">Návrat do harmonogramu</a>
+	</div>
+
+	<h1>Nastavenie návestidla</h1>
+	<div class="flex-container">
+		<a href="/get_time">Získaj nastavený čas</a>
+		<a href="/set_time_ntp">Nastav čas zo serveru</a>
+		<a href="#" onclick="return setTime()">Nastav čas podľa mojho</a>
+	</div>
+
+	<div id="alert"></div>
+
+	<script>
+        function setTime() {
+            let date = new Date();
+            let time = date.getTime() - (date.getTimezoneOffset() * 60000); // odpocitanim pripocitame casov zonu
+            let epoch = time / 1000;
+
+            let url = "/set_time?epochTime=" + epoch;
+            console.log(url);
+            location.href = url;
+            return false;
+        }
+
+        let urlParams = new URLSearchParams(window.location.search);
+        document.getElementById('alert').innerText = urlParams.get('date');
+	</script>
+
+	</body>
+</html>
